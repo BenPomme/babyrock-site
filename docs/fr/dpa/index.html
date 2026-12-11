@@ -359,8 +359,15 @@ body.w01 .br-ga-consent button{flex:0 0 auto;min-height:34px;padding:5px 8px;fon
 
 .coming-foot{font-weight:700;max-width:60ch}
 
-/* English home: two examples are built, one is shown per visitor country (data-ex on <html>, set by brand/site.js). Hidden copies stay display:none so their lazy images are not fetched. */
-html:not([data-ex="in"]) [data-ex="in"],html[data-ex="in"] [data-ex="za"]{display:none!important}
+/* Europe offer: one plan card. */
+.plans-one{grid-template-columns:minmax(0,560px);margin-top:28px}
+.price-then{font-size:18px}
+.price-then span{color:var(--muted)}
+.plan-gift{font-weight:700;font-size:15px;line-height:1.45}
+.plans-one .plan{gap:16px}
+.plans-one .btn{text-align:center}
+.hero-text .detail{color:var(--muted)}
+.hero-price{font-weight:700}
 
 /* Home onboarding CTA: header button on desktop only (the hero button is the first-screen action on phones); sticky bar on phones once the hero button has scrolled away. */
 .p-home .nav .btn{display:none}
@@ -399,7 +406,7 @@ gtag('config', 'G-252L7M2L2P', { anonymize_ip: true });
 <link rel="stylesheet" href="/css/br-ga-coverage.css">
 </head>
 <body class="p-legal">
-<header class="bar"><div class="wrap barin"><a class="home" href="/" aria-label="BabyRock"><span class="wm">BABY<b>ROCK</b></span></a><nav class="nav"><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/about/">Who we are</a><a class="btn btn-sm" href="https://app.babyrock.ai/mini/signup?lang=en" data-cta="bar">Start free</a></nav></div></header>
+<header class="bar"><div class="wrap barin"><a class="home" href="/" aria-label="BabyRock"><span class="wm">BABY<b>ROCK</b></span></a><nav class="nav"><a class="navlink" href="/google/">Google</a><a class="navlink" href="/instagram/">Instagram</a><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/how-it-works/">How it works</a><a class="btn btn-primary btn-sm" href="https://app.babyrock.ai/mini/signup?lang=en&amp;utm_source=babyrock.ai&amp;utm_medium=organic&amp;utm_campaign=home_cta&amp;utm_content=nav" data-utm-own data-cta="bar">Find your business</a></nav></div></header>
 <main>
 <section class="sec"><div class="wrap prose"><h1>Accord de traitement (avis et réponses)</h1><p>Version du 21 octobre 2026. Article 28 du RGPD. Annexe des <a href="/">conditions</a>. Accepté à la souscription de BabyRock Social.</p>
 <h2>1. Parties</h2>
@@ -429,7 +436,7 @@ gtag('config', 'G-252L7M2L2P', { anonymize_ip: true });
 <h2>10. Droit</h2>
 <p>Droit espagnol. Tribunaux de Barcelone, avec la même réserve de consommation que les conditions.</p></div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>BabyRock is a product of BabyFactory LTD, a UK company (number 17523851). Rosalia is an AI assistant.</p><p class="footlinks"><a href="/pricing/">Pricing</a><a href="/about/">Who we are</a><a href="/investors/demos/">Investors</a><a href="https://app.babyrock.ai/legal/terms">Terms</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/legal-notice/">Legal notice</a><a href="/" hreflang="es-MX" lang="es">Español</a></p><p><button class="linkbtn" type="button" data-br-ga-consent-open>Paramètres des cookies</button></p></div></footer>
+<footer class="foot"><div class="wrap"><p>BabyRock is a product of BabyFactory LTD, a UK company (number 17523851). Rosalia is an AI assistant.</p><p class="footlinks"><a href="/google/">Google</a><a href="/instagram/">Instagram</a><a href="/pricing/">Pricing</a><a href="/how-it-works/">How it works</a><a href="/about/">Who we are</a><a href="/investors/demos/">Investors</a><a href="https://app.babyrock.ai/legal/terms">Terms</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/legal-notice/">Legal notice</a><a href="/" hreflang="es" lang="es">Español</a></p><p><button class="linkbtn" type="button" data-br-ga-consent-open>Paramètres des cookies</button></p></div></footer>
 
 <script>// Client script inlined on every page. CONFIG is replaced at build time.
 (function () {
@@ -443,7 +450,7 @@ gtag('config', 'G-252L7M2L2P', { anonymize_ip: true });
     return v;
   }
   if (typeof module === 'object' && module.exports) { module.exports = { pickArm: pickArm }; return; }
-  var CONFIG = {"signupPath":"https://app.babyrock.ai/mini/signup","notifyEndpoint":"","utm":true,"prices":{"bases":[["R179","R0"],["MX$99 más IVA","MX$0"],["₹399","₹0"]],"byCountry":{"ZA":["R179","R0",false],"MX":["MX$99","MX$0",false],"GB":["£8.99","£0",false],"US":["$9.99","$0",false],"IN":["₹399","₹0",true]},"eur":["€9.99","€0",true],"eurCountries":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"],"taxWord":{"en":" + VAT","es":" más IVA"},"taxWordByCountry":{"IN":" + GST"},"arms":{"MX":{"a":["MX$99","MX$0",false],"b":["MX$179","MX$0",false]},"ZA":{"a":["R179","R0",false],"b":["R99","R0",false]}}},"trial":false};
+  var CONFIG = {"signupPath":"https://app.babyrock.ai/mini/signup","notifyEndpoint":"","utm":true,"prices":{"bases":[["£17","or £170/year"]],"eur":["€19","or €190/year",false],"byCountry":{"GB":["£17","or £170/year",false],"MX":["MX$99","",false],"US":["$9.99","",false],"ZA":["R179","",false],"IN":["₹399","",false]},"eurCountries":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","NO"],"taxWord":{"en":"","es":""}},"trial":false};
   var store = null; try { store = window.localStorage; } catch (e) {}
   function forcedArm(name) { var m = new RegExp('[?&]' + name + '=([A-Za-z])(&|$)').exec(location.search); return m ? m[1].toLowerCase() : null; }
   var html = document.documentElement;

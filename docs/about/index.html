@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>About BabyRock: the AI assistant for your Google profile</title>
-<meta name="description" content="BabyRock is made by BabyFactory LTD, a UK company. Rosalia, our AI assistant, looks after your Google profile.">
+<title>About BabyRock: your AI assistant for Google and Instagram</title>
+<meta name="description" content="BabyRock is made by BabyFactory LTD, a UK company. Your AI assistant, Rosalia, looks after your Google profile and Instagram from WhatsApp.">
 <link rel="canonical" href="https://www.babyrock.ai/about/">
 <link rel="alternate" hreflang="en" href="https://www.babyrock.ai/about/">
 <link rel="alternate" hreflang="es" href="https://www.babyrock.ai/es/nosotros/">
-<link rel="alternate" hreflang="es-MX" href="https://www.babyrock.ai/es/nosotros/">
 <link rel="alternate" hreflang="x-default" href="https://www.babyrock.ai/about/">
-<meta property="og:title" content="About BabyRock: the AI assistant for your Google profile">
-<meta property="og:description" content="BabyRock is made by BabyFactory LTD, a UK company. Rosalia, our AI assistant, looks after your Google profile.">
+<meta property="og:title" content="About BabyRock: your AI assistant for Google and Instagram">
+<meta property="og:description" content="BabyRock is made by BabyFactory LTD, a UK company. Your AI assistant, Rosalia, looks after your Google profile and Instagram from WhatsApp.">
 <meta property="og:url" content="https://www.babyrock.ai/about/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BabyRock">
@@ -20,9 +19,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About BabyRock: the AI assistant for your Google profile">
-<meta name="twitter:description" content="BabyRock is made by BabyFactory LTD, a UK company. Rosalia, our AI assistant, looks after your Google profile.">
+<meta name="twitter:title" content="About BabyRock: your AI assistant for Google and Instagram">
+<meta name="twitter:description" content="BabyRock is made by BabyFactory LTD, a UK company. Your AI assistant, Rosalia, looks after your Google profile and Instagram from WhatsApp.">
 <meta name="twitter:image" content="https://www.babyrock.ai/assets/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.babyrock.ai/#organization","name":"BabyRock","legalName":"BabyFactory LTD","url":"https://www.babyrock.ai/","logo":"https://www.babyrock.ai/assets/favicon-512.png","email":"contact@babyrock.ai","identifier":{"@type":"PropertyValue","propertyID":"UK company number","value":"17523851"}},{"@type":"WebSite","@id":"https://www.babyrock.ai/#website","name":"BabyRock","url":"https://www.babyrock.ai/","inLanguage":"en","publisher":{"@id":"https://www.babyrock.ai/#organization"}}]}</script>
 <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)">
 <style>@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/schibsted-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -374,8 +374,15 @@ body.w01 .br-ga-consent button{flex:0 0 auto;min-height:34px;padding:5px 8px;fon
 
 .coming-foot{font-weight:700;max-width:60ch}
 
-/* English home: two examples are built, one is shown per visitor country (data-ex on <html>, set by brand/site.js). Hidden copies stay display:none so their lazy images are not fetched. */
-html:not([data-ex="in"]) [data-ex="in"],html[data-ex="in"] [data-ex="za"]{display:none!important}
+/* Europe offer: one plan card. */
+.plans-one{grid-template-columns:minmax(0,560px);margin-top:28px}
+.price-then{font-size:18px}
+.price-then span{color:var(--muted)}
+.plan-gift{font-weight:700;font-size:15px;line-height:1.45}
+.plans-one .plan{gap:16px}
+.plans-one .btn{text-align:center}
+.hero-text .detail{color:var(--muted)}
+.hero-price{font-weight:700}
 
 /* Home onboarding CTA: header button on desktop only (the hero button is the first-screen action on phones); sticky bar on phones once the hero button has scrolled away. */
 .p-home .nav .btn{display:none}
@@ -414,13 +421,13 @@ gtag('config', 'G-252L7M2L2P', { anonymize_ip: true });
 <link rel="stylesheet" href="/css/br-ga-coverage.css">
 </head>
 <body class="p-about">
-<header class="bar"><div class="wrap barin"><a class="home" href="/" aria-label="BabyRock"><span class="wm">BABY<b>ROCK</b></span></a><nav class="nav"><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/about/">Who we are</a><a class="btn btn-sm" href="https://app.babyrock.ai/mini/signup?lang=en" data-cta="bar">Start free</a></nav></div></header>
+<header class="bar"><div class="wrap barin"><a class="home" href="/" aria-label="BabyRock"><span class="wm">BABY<b>ROCK</b></span></a><nav class="nav"><a class="navlink" href="/google/">Google</a><a class="navlink" href="/instagram/">Instagram</a><a class="navlink" href="/pricing/">Pricing</a><a class="navlink" href="/how-it-works/">How it works</a><a class="btn btn-primary btn-sm" href="https://app.babyrock.ai/mini/signup?lang=en&amp;utm_source=babyrock.ai&amp;utm_medium=organic&amp;utm_campaign=home_cta&amp;utm_content=nav" data-utm-own data-cta="bar">Find your business</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="prose"><h1>Who we are</h1><p>BabyRock is a product of BabyFactory LTD, a company registered in the UK, company number 17523851.</p></div></div></section>
-<section class="sec"><div class="wrap about-grid"><section><h2>Benjamin Pommeraud, founder</h2><p>Shop owners, restaurant owners, salon owners: they're brilliant at what they do, but nobody has the time to be great at their craft and run their own marketing. Big brands have teams for that. BabyRock gives every owner an assistant that does it for them.</p></section><section><h2>Rosalia, your marketing assistant</h2><p>She lives in your WhatsApp and handles the marketing you never have time for. Today she runs your Google profile: she answers every review in your customer's language, writes your weekly posts and prepares your photos. Next: Instagram, Facebook, customer messages, orders and bookings. She's an AI assistant, and she's available for you 24/7.</p></section><section><h2>You stay in control</h2><p>Rosalia replies to good reviews on her own, so you don't have to. Anything sensitive, like a 1 to 3 star review or a new post, waits for your OK on WhatsApp. Change or switch off anything, anytime.</p></section>
+<section class="sec"><div class="wrap about-grid"><section><h2>Benjamin Pommeraud, founder</h2><p>Shop owners, restaurant owners, salon owners: they're brilliant at what they do, but nobody has the time to be great at their craft and run their own marketing. Big brands have teams for that. BabyRock gives every owner an assistant that does it for them.</p></section><section><h2>Rosalia, your AI assistant</h2><p>She lives in your WhatsApp and handles the marketing you never have time for. She looks after your Google profile and your Instagram: she answers reviews and comments in your customer's language, turns your photos into posts and Stories, suggests what to post each week and on special dates, and keeps your hours and details right. She's an AI assistant, available for you 24/7.</p></section><section><h2>You stay in control</h2><p>Rosalia replies to good reviews and friendly comments on her own, so you don't have to. Anything sensitive, like a 1 to 3 star review, a negative comment or a new post, waits for your OK on WhatsApp. Change or switch off anything, anytime.</p></section>
 <section><h2>Contact</h2><p>Write to us at contact@babyrock.ai.</p><p><a href="/investors/demos/">Investors can watch the founder presentation on the investor page.</a></p></section></div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>BabyRock is a product of BabyFactory LTD, a UK company (number 17523851). Rosalia is an AI assistant.</p><p class="footlinks"><a href="/pricing/">Pricing</a><a href="/about/">Who we are</a><a href="/investors/demos/">Investors</a><a href="https://app.babyrock.ai/legal/terms">Terms</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/legal-notice/">Legal notice</a><a href="/es/nosotros/" hreflang="es-MX" lang="es">Español</a></p><p><button class="linkbtn" type="button" data-br-ga-consent-open>Cookie settings</button></p></div></footer>
+<footer class="foot"><div class="wrap"><p>BabyRock is a product of BabyFactory LTD, a UK company (number 17523851). Rosalia is an AI assistant.</p><p class="footlinks"><a href="/google/">Google</a><a href="/instagram/">Instagram</a><a href="/pricing/">Pricing</a><a href="/how-it-works/">How it works</a><a href="/about/">Who we are</a><a href="/investors/demos/">Investors</a><a href="https://app.babyrock.ai/legal/terms">Terms</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/legal-notice/">Legal notice</a><a href="/es/nosotros/" hreflang="es" lang="es">Español</a></p><p><button class="linkbtn" type="button" data-br-ga-consent-open>Cookie settings</button></p></div></footer>
 
 <script>// Client script inlined on every page. CONFIG is replaced at build time.
 (function () {
@@ -434,7 +441,7 @@ gtag('config', 'G-252L7M2L2P', { anonymize_ip: true });
     return v;
   }
   if (typeof module === 'object' && module.exports) { module.exports = { pickArm: pickArm }; return; }
-  var CONFIG = {"signupPath":"https://app.babyrock.ai/mini/signup","notifyEndpoint":"","utm":true,"prices":{"bases":[["R179","R0"],["MX$99 más IVA","MX$0"],["₹399","₹0"]],"byCountry":{"ZA":["R179","R0",false],"MX":["MX$99","MX$0",false],"GB":["£8.99","£0",false],"US":["$9.99","$0",false],"IN":["₹399","₹0",true]},"eur":["€9.99","€0",true],"eurCountries":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"],"taxWord":{"en":" + VAT","es":" más IVA"},"taxWordByCountry":{"IN":" + GST"},"arms":{"MX":{"a":["MX$99","MX$0",false],"b":["MX$179","MX$0",false]},"ZA":{"a":["R179","R0",false],"b":["R99","R0",false]}}},"trial":false};
+  var CONFIG = {"signupPath":"https://app.babyrock.ai/mini/signup","notifyEndpoint":"","utm":true,"prices":{"bases":[["£17","or £170/year"]],"eur":["€19","or €190/year",false],"byCountry":{"GB":["£17","or £170/year",false],"MX":["MX$99","",false],"US":["$9.99","",false],"ZA":["R179","",false],"IN":["₹399","",false]},"eurCountries":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","NO"],"taxWord":{"en":"","es":""}},"trial":false};
   var store = null; try { store = window.localStorage; } catch (e) {}
   function forcedArm(name) { var m = new RegExp('[?&]' + name + '=([A-Za-z])(&|$)').exec(location.search); return m ? m[1].toLowerCase() : null; }
   var html = document.documentElement;

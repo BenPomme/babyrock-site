@@ -596,7 +596,6 @@
 /fr/pricing-v2/* / 301
 /es/auditoria/ /es/ 301
 /es/guias/ /es/ 301
-/es/como-funciona/ /es/ 301
 /es/suscribirse/ /es/ 301
 /es/privacidad/ /es/ 301
 /es/condiciones/ /es/ 301
@@ -630,7 +629,7 @@
 /en/ / 301
 /en/audit/ / 301
 /en/guides/ / 301
-/en/how-it-works/ / 301
+/en/how-it-works/ /how-it-works/ 301
 /en/subscribe/ / 301
 /en/privacy/ /privacy/ 301
 /en/terms/ /terms/ 301

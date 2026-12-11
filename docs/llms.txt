@@ -1,36 +1,44 @@
 # BabyRock
 
-> BabyRock looks after a local business's Google profile. Its AI assistant, Rosalia, works from the owner's WhatsApp: she replies to Google reviews, suggests what to post each week and on special dates, prepares photos from the owner's own pictures, and keeps opening hours and the WhatsApp link up to date. The owner stays in control: difficult reviews are approved by WhatsApp before anything goes live.
+> BabyRock looks after a local business's Google Business Profile and Instagram. The owner's AI assistant, Rosalia, works from WhatsApp: she replies to Google reviews and Instagram comments, turns the owner's photos into Google posts, Instagram posts and Stories, suggests what to post each week and on special dates, and keeps opening hours and profile details up to date. The owner stays in control: low-star reviews, negative comments and new posts wait for the owner's OK on WhatsApp.
 
-BabyRock is aimed at owners of shops, restaurants, salons and other local businesses with a Google Business Profile. The main market today is Mexico (Spanish, with Mexican wording); the English pages serve other markets.
+BabyRock is for owners of shops, restaurants, cafés, salons and other local businesses. Any country can sign up; the site is in English and Spanish.
 
 ## What BabyRock does
-- Replies to Google reviews in the language of the customer. Good reviews are answered automatically; delicate ones (1 to 3 stars) wait for the owner's OK by WhatsApp.
-- Suggests what to post each week and on special dates, and writes Google posts for the owner to approve.
-- Prepares new photos from the owner's own pictures, ready for Google.
-- Keeps the profile in order: opening hours, holidays, phone number and WhatsApp link, with suggestions for what is missing.
-- Rosalia is an AI assistant, available 24/7 on WhatsApp.
+### Google
+- Replies to every new Google review in the business's tone, with no monthly limit. 4 and 5 star replies publish automatically; 1 to 3 star replies are drafted and sent to the owner on WhatsApp for approval.
+- When the trial starts, replies to the unanswered reviews from the last 2 months.
+- Up to 30 Google posts and 30 photos a month, made from the owner's own photos and words, published after the owner's OK.
+- Keeps hours, holiday hours, phone, website, WhatsApp link and description right.
+- Stats: views, calls and direction requests, in the dashboard and on WhatsApp.
+### Instagram
+- Answers comments on the owner's posts automatically, in the brand's tone; negative or sensitive comments go to the owner instead.
+- Up to 30 Instagram posts and 60 Stories a month from the owner's photos, captions written by Rosalia, published after a one-tap OK.
+- Post ideas for the week and special dates; stats on reach, followers and best posts.
+### Both
+- Rosalia is an AI assistant, available 24/7 on WhatsApp, with a web dashboard too. Nothing to install.
 
 ## Plans
-- Free plan: 10 review replies a month, no card needed.
-- Plan Mini: MX$99 a month in Mexico (plus IVA where shown on the pricing page). Up to 100 review replies, 4 Google posts and 4 photos a month, plus profile care.
-- Prices differ by country; the pricing page shows the price for the visitor's country.
+- Google: €19 a month or €190 a year (UK £17 or £170).
+- Instagram: €29 a month or €290 a year (UK £26 or £260).
+- Google + Instagram: €39 a month or €390 a year (UK £35 or £350).
+- 7 days free, card required, one trial per account. The trial starts after the owner finds the business and connects Google or Instagram. Cancel before the 7 days end and pay nothing. Final prices, no tax added.
 
 ## Key pages
-- [BabyRock in Spanish (Mexico)](https://www.babyrock.ai/es/): what BabyRock does and how to connect a business
-- [Precios](https://www.babyrock.ai/es/precios/): Free plan and Plan Mini, with a FAQ
-- [Quiénes somos](https://www.babyrock.ai/es/nosotros/): the company, the founder and how approvals work
-- [Blog: guías para reseñas de Google](https://www.babyrock.ai/es/blog/): how to reply to reviews, how to get more reviews, what to do with a bad review
+- [Home](https://www.babyrock.ai/) and [in Spanish](https://www.babyrock.ai/es/)
+- [Google](https://www.babyrock.ai/google/) and [Google en español](https://www.babyrock.ai/es/google/): Google Business Profile management
+- [Instagram](https://www.babyrock.ai/instagram/) and [Instagram en español](https://www.babyrock.ai/es/instagram/): Instagram management
+- [Pricing](https://www.babyrock.ai/pricing/) and [Precios](https://www.babyrock.ai/es/precios/): the three plans compared, with a FAQ
+- [How it works](https://www.babyrock.ai/how-it-works/) and [Cómo funciona](https://www.babyrock.ai/es/como-funciona/)
+- [About](https://www.babyrock.ai/about/) and [Quiénes somos](https://www.babyrock.ai/es/nosotros/)
+- [Blog: guías para reseñas de Google](https://www.babyrock.ai/es/blog/)
 - [Herramientas gratis](https://www.babyrock.ai/es/herramientas/): review QR poster maker and review reply templates
 - [Comparativas](https://www.babyrock.ai/es/vs/): BabyRock compared with Relvio, Cinquo and Localo
-- [BabyRock in English](https://www.babyrock.ai/): home page
-- [Pricing](https://www.babyrock.ai/pricing/)
-- [About](https://www.babyrock.ai/about/)
 
 ## Guides and free tools (Spanish)
-- [Cómo responder reseñas de Google](https://www.babyrock.ai/es/blog/como-responder-resenas-google/)
-- [Cómo conseguir más reseñas en Google](https://www.babyrock.ai/es/blog/como-conseguir-mas-resenas-google/)
-- [Reseña negativa en Google: qué hacer](https://www.babyrock.ai/es/blog/resena-negativa-google-que-hacer/)
+- [Cómo responder reseñas de Google](https://www.babyrock.ai/es/responder-resenas-google/)
+- [Cómo conseguir más reseñas en Google](https://www.babyrock.ai/es/conseguir-mas-resenas-google/)
+- [Reseña negativa en Google: qué hacer](https://www.babyrock.ai/es/responder-resenas-negativas-google/)
 - [Cartel QR para pedir reseñas](https://www.babyrock.ai/es/herramientas/cartel-qr-resenas/)
 - [Plantillas para responder reseñas](https://www.babyrock.ai/es/herramientas/plantillas-respuesta-resenas/)
 
