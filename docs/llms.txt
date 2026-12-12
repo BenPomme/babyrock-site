@@ -1,6 +1,6 @@
 # BabyRock
 
-> BabyRock looks after a local business's Google Business Profile and Instagram. The owner's AI assistant, Rosalia, works from WhatsApp: she replies to Google reviews and Instagram comments, turns the owner's photos into Google posts, Instagram posts and Stories, suggests what to post each week and on special dates, and keeps opening hours and profile details up to date. The owner stays in control: low-star reviews, negative comments and new posts wait for the owner's OK on WhatsApp.
+> BabyRock looks after a local business's Google Business Profile and Instagram. BabyRock replies to Google reviews and Instagram comments, turns the owner's photos into Google posts, Instagram posts and Stories, suggests what to post each week and on special dates, and keeps opening hours and profile details up to date. The owner talks to BabyRock on WhatsApp through Rosalia, an AI assistant. The owner stays in control: low-star reviews, negative comments and new posts wait for the owner's OK on WhatsApp.
 
 BabyRock is for owners of shops, restaurants, cafés, salons and other local businesses. Any country can sign up; the site is in English and Spanish.
 
@@ -13,15 +13,15 @@ BabyRock is for owners of shops, restaurants, cafés, salons and other local bus
 - Stats: views, calls and direction requests, in the dashboard and on WhatsApp.
 ### Instagram
 - Answers comments on the owner's posts automatically, in the brand's tone; negative or sensitive comments go to the owner instead.
-- Up to 30 Instagram posts and 60 Stories a month from the owner's photos, captions written by Rosalia, published after a one-tap OK.
+- Up to 30 Instagram posts and 60 Stories a month from the owner's photos, captions written by BabyRock, published after a one-tap OK.
 - Post ideas for the week and special dates; stats on reach, followers and best posts.
 ### Both
 - Rosalia is an AI assistant, available 24/7 on WhatsApp, with a web dashboard too. Nothing to install.
 
 ## Plans
-- Google: €19 a month or €190 a year (UK £17 or £170).
-- Instagram: €29 a month or €290 a year (UK £26 or £260).
-- Google + Instagram: €39 a month or €390 a year (UK £35 or £350).
+- Google: €19 a month (UK £17).
+- Instagram: €29 a month (UK £26).
+- Google + Instagram: €39 a month (UK £35).
 - 30 days free, card required, one trial per account. The trial starts after the owner finds the business and connects Google or Instagram. Cancel before the 30 days end and pay nothing. Final prices, no tax added.
 
 ## Key pages
@@ -30,6 +30,7 @@ BabyRock is for owners of shops, restaurants, cafés, salons and other local bus
 - [Instagram](https://www.babyrock.ai/instagram/) and [Instagram en español](https://www.babyrock.ai/es/instagram/): Instagram management
 - [Pricing](https://www.babyrock.ai/pricing/) and [Precios](https://www.babyrock.ai/es/precios/): the three plans compared, with a FAQ
 - [How it works](https://www.babyrock.ai/how-it-works/) and [Cómo funciona](https://www.babyrock.ai/es/como-funciona/)
+- [Why it works](https://www.babyrock.ai/why-it-works/) and [Por qué funciona](https://www.babyrock.ai/es/por-que-funciona/): published research on reviews, complete profiles and engagement, with sources
 - [About](https://www.babyrock.ai/about/) and [Quiénes somos](https://www.babyrock.ai/es/nosotros/)
 - [Blog: guías para reseñas de Google](https://www.babyrock.ai/es/blog/)
 - [Herramientas gratis](https://www.babyrock.ai/es/herramientas/): review QR poster maker and review reply templates
