@@ -322,11 +322,6 @@ WE = [  # Ben, 12 Dec 2026: the subject is "we" or "BabyRock", never "she"
     (", y Rosalia te sugiere", ", y te sugiere"), ("Rosalia te sugiere", "Te sugerimos"),
     ("Tu asistente de IA, Rosalia, responde a tu estilo", "Respondemos a tu estilo"),
 ]
-# 12 Dec 2026: three free replies before the card are not proven in the new sign-up
-WE += [
-    ("Free when you connect: we automatically reply to up to 3 reviews on your profile. When you start the trial, we reply to your last 2 months of reviews.", "When you start the trial, we reply to your unanswered reviews from the last 2 months."),
-    ("Gratis al conectar: respondemos automáticamente hasta 3 reseñas en tu perfil. Al empezar la prueba, respondemos las de los últimos 2 meses.", "Al empezar la prueba, respondemos tus reseñas sin contestar de los últimos 2 meses."),
-]
 def build_text_pages():
     """Guides, comparisons, tools and legal pages keep their text and get the new header, footer, box and colours."""
     locs = [l.strip("/") for l in re.findall(r"<loc>https?://[^/]+(/[^<]*)", old("sitemap.xml"))]
