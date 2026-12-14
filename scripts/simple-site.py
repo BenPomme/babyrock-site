@@ -19,11 +19,13 @@ G = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fi
 I = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg>'
 PRICE = {"google": (19, 17), "instagram": (29, 26), "both": (39, 35)}
 MARK = {"google": G, "instagram": I, "both": G + I}
-PAGES = {  # key: (en path, es path)
-    "home": ("", "es/"), "google": ("google/", "es/google/"), "instagram": ("instagram/", "es/instagram/"),
-    "pricing": ("pricing/", "es/precios/"), "how": ("how-it-works/", "es/como-funciona/"), "about": ("about/", "es/nosotros/"),
-    "why": ("why-it-works/", "es/por-que-funciona/"), "guides": ("respond-to-google-reviews/", "es/blog/"),
+PAGES = {  # key: (en path, es path, fr path)
+    "home": ("", "es/", "fr/"), "google": ("google/", "es/google/", "fr/google/"), "instagram": ("instagram/", "es/instagram/", "fr/instagram/"),
+    "pricing": ("pricing/", "es/precios/", "fr/tarifs/"), "how": ("how-it-works/", "es/como-funciona/", "fr/comment-ca-marche/"), "about": ("about/", "es/nosotros/", "fr/qui-sommes-nous/"),
+    "why": ("why-it-works/", "es/por-que-funciona/", "fr/pourquoi-ca-marche/"), "guides": ("respond-to-google-reviews/", "es/blog/", None),
 }
+LANGS = ("en", "es", "fr"); NAME = {"en": "English", "es": "Español", "fr": "Français"}; LOCALE = {"en": "en_GB", "es": "es_ES", "fr": "fr_FR"}
+def P(key, lang): return PAGES[key][LANGS.index(lang)]
 
 T = {
 "en": {
@@ -186,6 +188,8 @@ WHY = {
      ("20 a 40 %", "más gastan los clientes que interactúan con una empresa en redes.", "Bain &amp; Company, 2011. Encuesta a más de 3.000 personas.", "https://www.bain.com/insights/putting-social-media-to-work/")])],
   "note": "Son estudios independientes sobre otros negocios, no resultados de BabyRock. Los tuyos dependerán de tu negocio."},
 }
+import fr_copy  # French (added 14 Dec 2026): same keys, written natively
+T["fr"], WHY["fr"] = fr_copy.fr(G, I, BL, GB)
 for _l in T:
     T[_l]["why"] = WHY[_l]; _g = WHY[_l]["groups"]; _g.insert(0, _g.pop(1))  # sales first
 
@@ -195,14 +199,16 @@ def price(plan, lang):
 def link(lang, choice, campaign, content, source="babyrock.ai", medium="organic"):
     return f'{APP}/mini/signup?choice={choice}&amp;lang={lang}&amp;utm_source={source}&amp;utm_medium={medium}&amp;utm_campaign={campaign}&amp;utm_content={content}'
 def header(lang):
-    return (f'<header class="s-head"><div class="s-in"><a class="s-mark" href="/{"es/" if lang == "es" else ""}" aria-label="BabyRock">BABY<b>ROCK</b></a>'
+    return (f'<header class="s-head"><div class="s-in"><a class="s-mark" href="/{P("home", lang)}" aria-label="BabyRock">BABY<b>ROCK</b></a>'
             f'<a class="s-signin" href="{APP}/signin?lang={lang}">{T[lang]["signin"]}</a></div></header>')
-def footer(lang, alt):
-    k = lambda n: "/" + PAGES[n][lang == "es"]; pre = "/es" if lang == "es" else ""
-    hrefs = [k("google"), k("instagram"), k("pricing"), k("how"), k("why"), k("about"), "/investors/demos/", f"{APP}/legal/terms?lang={lang}", f"{APP}/legal/privacy?lang={lang}", f"{pre}/cookies/", f"{pre}/legal-notice/"]
+def footer(lang, alt):  # alt: {other lang: url}, or one url for the other of en/es (old text pages)
+    if isinstance(alt, str): alt = {("en" if lang == "es" else "es"): alt}
+    k = lambda n: "/" + P(n, lang); pre = "" if lang == "en" else "/" + lang
+    legal = [f"{pre}/cookies/", f"{pre}/legal-notice/"]
+    hrefs = [k("google"), k("instagram"), k("pricing"), k("how"), k("why"), k("about"), "/investors/demos/", f"{APP}/legal/terms?lang={lang}", f"{APP}/legal/privacy?lang={lang}", *legal]
     links = "".join(f'<a href="{h}">{n}</a>' for h, n in zip(hrefs, T[lang]["footer"]))
-    other = "en" if lang == "es" else "es"
-    return (f'<footer class="s-foot"><div class="s-in"><nav>{links}<a href="{alt}" hreflang="{other}" lang="{other}">{T[lang]["other"]}</a>'
+    others = "".join(f'<a href="{u}" hreflang="{o}" lang="{o}">{NAME[o]}</a>' for o, u in alt.items())
+    return (f'<footer class="s-foot"><div class="s-in"><nav>{links}{others}'
             f'<button type="button" data-br-ga-consent-open>{T[lang]["cookies"]}</button></nav><p>{T[lang]["legal"]}</p></div></footer>')
 def choices(lang, campaign, only=("both", "google", "instagram")):
     t = T[lang]
@@ -226,7 +232,7 @@ def chat(lang, *parts, where="both"):
     return (f'<div class="s-chat"><div class="s-who"><img src="/assets/home/rosalia.jpg" alt="" width="52" height="52"><p><strong>Rosalia</strong><span>{t["ai"]}</span></p></div>'
             + "".join(bits[p] for p in parts) + f'<p class="s-small">{t["example"]}</p></div>')
 def band(lang):
-    t = T[lang]; return f'<div class="s-end"><p>{t["end"]}</p><a href="/{PAGES["why"][lang == "es"]}">{t["more"]}</a></div>'
+    t = T[lang]; return f'<div class="s-end"><p>{t["end"]}</p><a href="/{P("why", lang)}">{t["more"]}</a></div>'
 def get(lang, page, end=True):
     t = T[lang]
     item = lambda i: f'<div><span class="s-ic" aria-hidden="true">{i[0]}</span><h3>{i[1]}</h3><p>{i[2]}</p></div>' if len(i) == 3 else f"<div><h3>{i[0]}</h3><p>{i[1]}</p></div>"
@@ -249,12 +255,23 @@ def head_common(s):
     return s.replace("</title>", '</title>\n<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#171c20" media="(prefers-color-scheme: dark)">', 1)
 def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261214">\n</head>')
 
+SITE = "https://www.babyrock.ai/"
+def alternates(s, key, lang):
+    """One canonical, og:url/locale and the three hreflang links (en, es, fr) plus x-default for this page."""
+    s = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?', "", s)
+    links = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{P(key, l)}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{P(key, "en")}">\n'
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: f'<link rel="canonical" href="{SITE}{P(key, lang)}">\n' + links.rstrip("\n"), s, count=1)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{SITE}{P(key, lang)}">', s, count=1)
+    s = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{LOCALE[lang]}">', s, count=1)
+    return re.sub(r'<html lang="[a-z]+"', f'<html lang="{lang}"', s, count=1)
 def main_page(key, lang, body, *faq_keys):
-    t = T[lang][key]; path = PAGES[key][lang == "es"]; alt = "/" + PAGES[key][lang == "en"]
+    t = T[lang][key]; path = P(key, lang); alt = {l: "/" + P(key, l) for l in LANGS if l != lang}
+    src = "en" if lang == "fr" else lang  # French pages start from the English page's skeleton
     if key == "why":  # new page: starts from the About page of the same language
-        s = old(PAGES["about"][lang == "es"] + "index.html")
+        s = old(P("about", src) + "index.html")
         for a, b in (("es/nosotros/", "es/por-que-funciona/"), ("https://www.babyrock.ai/about/", "https://www.babyrock.ai/why-it-works/")): s = s.replace(a, b)
-    else: s = old(path + "index.html")
+    else: s = old(P(key, src) + "index.html")
+    s = alternates(s, key, lang)
     s = re.sub(r"<title>.*?</title>", f"<title>{esc(t['title'])}</title>", s, count=1)
     for a in ('property="og:title"', 'name="twitter:title"'): s = re.sub(rf'<meta {a} content="[^"]*">', f'<meta {a} content="{html.escape(t["title"])}">', s)
     for a in ('name="description"', 'property="og:description"', 'name="twitter:description"'): s = re.sub(rf'<meta {a} content="[^"]*">', f'<meta {a} content="{html.escape(t["desc"])}">', s)
@@ -270,14 +287,14 @@ GUIDES = {l: f'<nav class="s-in s-guides" aria-label="{n}"><h2>{n}</h2>' + "".jo
     ("en", "Guides", [("/respond-to-google-reviews/", "How to respond to Google reviews"), ("/respond-to-negative-google-reviews/", "How to respond to negative reviews"), ("/google-business-profile-optimisation-checklist/", "Google Business Profile checklist"), ("/add-business-to-google-maps/", "Add your business to Google Maps")]),
     ("es", "Guías", [("/es/responder-resenas-google/", "Cómo responder reseñas de Google"), ("/es/responder-resenas-negativas-google/", "Qué hacer con una reseña negativa"), ("/es/optimizar-perfil-de-empresa-google/", "Cómo optimizar tu perfil de empresa"), ("/es/registrar-negocio-google-maps/", "Registrar tu negocio en Google Maps")]))}
 def build_main():
-    for lang in ("en", "es"):
+    for lang in LANGS:
         t = T[lang]; h = t["home"]; q = ("install", "tone", "after", "who")
         main_page("home", lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{h["h1"]}</h1><p class="s-sub">{h["sub"]}</p><ul class="s-pills">{"".join(f"<li>{x}</li>" for x in h["ticks"])}</ul></div>{choices(lang, "home_cta")}</div>'
             f'<div class="s-in s-band">{band(lang)}</div>'
             f'<section class="s-demo"><div class="s-in s-two"><div class="s-lead"><h2>{h["h2"]}</h2><p class="s-sub">{h["p"]}</p></div>{chat(lang, "review", "post", "booking")}</div></section>{get(lang, "home", end=False)}{faq(lang, *q)}', *q)
         for key, parts, qs in (("google", ("review", "low"), ("low", "limit", "after", "noprofile", "who")), ("instagram", ("comment", "post"), ("igtype", "neg", "own", "after", "who"))):
             p = t[key]
-            main_page(key, lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p>{button(lang, key, key + "_page", "hero")}</div>{chat(lang, *parts, where="instagram")}</div>{get(lang, key)}{faq(lang, *qs)}{GUIDES[lang] if key == "google" else ""}', *qs)
+            main_page(key, lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p>{button(lang, key, key + "_page", "hero")}</div>{chat(lang, *parts, where="instagram")}</div>{get(lang, key)}{faq(lang, *qs)}{GUIDES.get(lang, "") if key == "google" else ""}', *qs)
         p = t["pricing"]; qs = ("twice", "contract", "tax", "change", "after")
         main_page("pricing", lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p></div>{choices(lang, "pricing_page")}</div>'
             f'<section><div class="s-in"><h2>{p["h2"]}</h2><div class="s-three">' + "".join(f'<div><h3 class="s-name">{m}{n}</h3>{ticks(i)}</div>' for n, m, i in p["inc"]) + f"</div></div></section>{faq(lang, *qs)}", *qs)
@@ -315,6 +332,8 @@ def build_sitemap():
             if b is None: b = re.sub(r"<loc>.*?</loc>", f"<loc>https://www.babyrock.ai/{PAGES[new][1]}</loc>", both, count=1)
             b = b.replace("https://www.babyrock.ai/es/como-funciona/", "https://www.babyrock.ai/" + PAGES[new][1]); both += b
         s = s.replace(block, block + both, 1)
+    fr = "".join(f"<url><loc>https://www.babyrock.ai/{P(k, 'fr')}</loc><lastmod>2026-12-14</lastmod></url>\n" for k in ("home", "google", "instagram", "pricing", "how", "why", "about"))
+    s = once(s, "</urlset>", fr + "</urlset>")
     write("sitemap.xml", s)
 
 def offer(lang, choice, campaign, content, spot):
@@ -338,7 +357,7 @@ WE = [  # Ben, 12 Dec 2026: the subject is "we" or "BabyRock", never "she"
 def build_text_pages():
     """Guides, comparisons, tools and legal pages keep their text and get the new header, footer, box and colours."""
     locs = [l.strip("/") for l in re.findall(r"<loc>https?://[^/]+(/[^<]*)", old("sitemap.xml"))]
-    main = {p.strip("/") for pair in PAGES.values() for p in pair} - {"respond-to-google-reviews", "es/blog"}
+    main = {p.strip("/") for pair in PAGES.values() for p in pair if p is not None} - {"respond-to-google-reviews", "es/blog"}
     for l in locs:
         if l in main or l == "investors/demos": continue
         f = l + "/index.html"; s = old(f); lang = "es" if l.startswith("es") else "en"
