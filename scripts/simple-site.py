@@ -30,7 +30,7 @@ T = {
   "signin": "Sign in", "footer": ["Google", "Instagram", "Pricing", "How it works", "Why it works", "About", "Investors", "Terms", "Privacy", "Cookies", "Legal notice"],
   "other": "Español", "cookies": "Cookie settings",
   "legal": "BabyRock is a product of BabyFactory LTD, a UK company (number 17523851). Not affiliated with Google or Meta.",
-  "ask": "What do you want us to manage for you?", "unsure": "Not sure? Ask our AI assistant",
+  "ask": "What do you want us to manage for you?", "unsure": "Need help? Let us help you start",
   "choice": {"both": ("Google and Instagram", "Reviews, profile, comments, posts"), "google": ("Google", "Reviews and profile"), "instagram": ("Instagram", "Comments and posts")},
   "free": "30 days free, then {p}/month", "start": "Start 30 days free", "then": "Then {p}/month. Cancel anytime.",
   "ai": "Your AI assistant on WhatsApp", "example": "Example conversation",
@@ -40,7 +40,8 @@ T = {
     "comment": ("New comment from Carmen: “What time do you open on Sunday?” I replied:", "From 8:00 to 14:00. See you then!"),
     "photo": ("Our cheesecake is back", "A slice of berry cheesecake"),
     "post": ("Your post is ready for {where}:", "Our berry cheesecake is back from today. Come early, it goes fast.", "Publish it?", "Publish"),
-    "where": {"both": "Google and Instagram", "instagram": "Instagram"}},
+    "where": {"both": "Google and Instagram", "instagram": "Instagram"},
+    "booking": ("Instagram booking", "Table for 4, Saturday 21:00, from Marta. Confirm?", "Confirm", "Another time")},
   "get": "What you get", "end": "More engaged customers and a healthier business.", "more": "Learn more", "faq": "Good to know",
   "q": {
     "install": ("Do I need to install anything?", "No. You talk to us on WhatsApp, through Rosalia, your AI assistant. There is a web dashboard too."),
@@ -60,7 +61,10 @@ T = {
   "home": {"title": "Google reviews and Instagram, managed for you | BabyRock", "desc": "We answer your Google reviews and Instagram comments and turn your photos into posts. You stay in control on WhatsApp. 30 days free.",
     "h1": "Your Google and Instagram, managed for you", "sub": "We answer your reviews and comments and turn your photos into posts. You stay in control on WhatsApp.",
     "h2": "We do the work. You say yes.", "p": "We answer good reviews for you. Anything sensitive, and every post, waits for your OK.",
-    "get": [("Reviews and comments answered", "In your tone, including Google reviews from your last 2 months."), ("Posts from your photos", "Send a photo on WhatsApp. We write the post, you tap Publish."), ("A profile that stays right", "Holiday hours, phone, photos. Just tell us.")]},
+    "ticks": ["30 days free", "Cancel anytime", "Nothing to install"],
+    "get": [("⭐", "Reviews and comments answered", "In your tone, on Google and Instagram, including Google reviews from your last 2 months."), ("📸", "Posts and Stories from your photos", "Send a photo on WhatsApp. We write the post, you tap Publish."),
+            ("📅", "Bookings from Instagram", "Customers book in your DMs. You confirm with one tap, and we remind them before they come."), ("🛍️", "Orders from Instagram", "Pick-up orders arrive in WhatsApp with the details. You accept, we reply to the customer."),
+            ("🕒", "A profile that stays right", "Holiday hours, phone, photos on Google. Just tell us."), ("💬", "All from WhatsApp", "Nothing to install. Anything sensitive waits for your OK.")]},
   "google": {"title": "Google Business Profile management from WhatsApp | BabyRock", "desc": "We answer every Google review, publish your photos and keep your hours right. You stay in control on WhatsApp. 30 days free, then from €19 a month.",
     "h1": "Your Google profile and reviews, managed for you", "sub": "We answer every review and keep your profile up to date. You stay in control on WhatsApp.",
     "get": [("Every review answered", "In your tone, with no monthly limit, including your last 2 months. You approve replies to 1 to 3 stars."), ("Posts and photos", "Up to 30 posts and 30 photos a month, made from your own pictures."), ("Hours, phone and details", "Changed when you ask, holidays included. Ask for your views, calls and directions anytime.")]},
@@ -85,7 +89,7 @@ T = {
   "signin": "Entrar", "footer": ["Google", "Instagram", "Precios", "Cómo funciona", "Por qué funciona", "Quiénes somos", "Inversores", "Términos", "Privacidad", "Cookies", "Aviso legal"],
   "other": "English", "cookies": "Configurar cookies",
   "legal": "BabyRock es un producto de BabyFactory LTD, empresa del Reino Unido (número 17523851). Sin relación con Google ni Meta.",
-  "ask": "¿Qué quieres que gestionemos por ti?", "unsure": "¿No lo tienes claro? Pregunta a nuestro asistente de IA",
+  "ask": "¿Qué quieres que gestionemos por ti?", "unsure": "¿Necesitas ayuda? Te ayudamos a empezar",
   "choice": {"both": ("Google e Instagram", "Reseñas, perfil, comentarios y posts"), "google": ("Google", "Reseñas y perfil"), "instagram": ("Instagram", "Comentarios y posts")},
   "free": "30 días gratis, luego {p}/mes", "start": "Empezar 30 días gratis", "then": "Luego {p}/mes. Cancela cuando quieras.",
   "ai": "Tu asistente de IA en WhatsApp", "example": "Conversación de ejemplo",
@@ -95,7 +99,8 @@ T = {
     "comment": ("Comentario nuevo de Carmen: «¿A qué hora abrís el domingo?» He respondido:", "De 8:00 a 14:00. ¡Te esperamos!"),
     "photo": ("Ha vuelto nuestra tarta de queso", "Una porción de tarta de queso con frutos rojos"),
     "post": ("Tu publicación para {where} está lista:", "Desde hoy vuelve nuestra tarta de queso con frutos rojos. Ven pronto, que vuela.", "¿La publico?", "Publicar"),
-    "where": {"both": "Google e Instagram", "instagram": "Instagram"}},
+    "where": {"both": "Google e Instagram", "instagram": "Instagram"},
+    "booking": ("Reserva por Instagram", "Mesa para 4, sábado a las 21:00, de Marta. ¿La confirmo?", "Confirmar", "Otra hora")},
   "get": "Qué consigues", "end": "Clientes más implicados y un negocio más sano.", "more": "Saber más", "faq": "Bueno saberlo",
   "q": {
     "install": ("¿Tengo que instalar algo?", "No. Hablas con nosotros por WhatsApp, a través de Rosalia, tu asistente de IA. También tienes un panel web."),
@@ -115,7 +120,10 @@ T = {
   "home": {"title": "Tu perfil de Google e Instagram, gestionados | BabyRock", "desc": "Respondemos tus reseñas de Google y tus comentarios de Instagram y convertimos tus fotos en publicaciones. Tú decides por WhatsApp. 30 días gratis.",
     "h1": "Tu Google y tu Instagram, gestionados por ti", "sub": "Respondemos tus reseñas y comentarios y convertimos tus fotos en publicaciones. Tú decides por WhatsApp.",
     "h2": "Nosotros trabajamos. Tú dices que sí.", "p": "Respondemos las buenas reseñas por ti. Lo delicado, y cada publicación, espera tu OK.",
-    "get": [("Reseñas y comentarios respondidos", "Con tu tono, incluidas las reseñas de Google de los últimos 2 meses."), ("Publicaciones con tus fotos", "Envía una foto por WhatsApp. Escribimos el texto y tú tocas Publicar."), ("Un perfil siempre al día", "Horarios de festivos, teléfono, fotos. Solo tienes que decírnoslo.")]},
+    "ticks": ["30 días gratis", "Cancela cuando quieras", "Nada que instalar"],
+    "get": [("⭐", "Reseñas y comentarios respondidos", "Con tu tono, en Google e Instagram, incluidas las reseñas de Google de los últimos 2 meses."), ("📸", "Publicaciones y Stories con tus fotos", "Envía una foto por WhatsApp. Escribimos el texto y tú tocas Publicar."),
+            ("📅", "Reservas por Instagram", "Tus clientes reservan por mensaje directo. Confirmas con un toque y les recordamos la cita antes de venir."), ("🛍️", "Pedidos por Instagram", "Los pedidos para recoger te llegan por WhatsApp con todos los detalles. Tú aceptas y respondemos al cliente."),
+            ("🕒", "Un perfil siempre al día", "Horarios de festivos, teléfono, fotos en Google. Solo tienes que decírnoslo."), ("💬", "Todo desde WhatsApp", "Nada que instalar. Lo delicado espera tu OK.")]},
   "google": {"title": "Gestión de tu perfil de Google desde WhatsApp | BabyRock", "desc": "Respondemos cada reseña de Google, publicamos tus fotos y mantenemos tu horario al día. Tú decides por WhatsApp. 30 días gratis.",
     "h1": "Tu perfil y tus reseñas de Google, gestionados", "sub": "Respondemos cada reseña y mantenemos tu perfil al día. Tú decides por WhatsApp.",
     "get": [("Cada reseña, respondida", "Con tu tono y sin límite mensual, incluidos los últimos 2 meses. Tú apruebas las respuestas a 1, 2 y 3 estrellas."), ("Publicaciones y fotos", "Hasta 30 publicaciones y 30 fotos al mes, con tus propias imágenes."), ("Horario, teléfono y datos", "Los cambiamos cuando nos lo pides, también en festivos. Pregunta por tus visitas, llamadas y rutas cuando quieras.")]},
@@ -213,13 +221,17 @@ def chat(lang, *parts, where="both"):
             "low": f'<div class="s-msg">{star(2)} {c2[0]}</div><div class="s-msg s-me">{c2[1]}</div>',
             "comment": f'<div class="s-msg">{c["comment"][0]}<q>{c["comment"][1]}</q></div>',
             "post": f'<div class="s-msg s-me s-pic"><img src="/assets/home/dessert.jpg" alt="{c["photo"][1]}" width="400" height="300" loading="lazy"><p>{c["photo"][0]}</p></div>'
-                    f'<div class="s-msg">{c["post"][0].format(where=c["where"].get(where, ""))}<q>{c["post"][1]}</q>{c["post"][2]}</div><div class="s-msg s-me">{c["post"][3]}</div>'}
+                    f'<div class="s-msg">{c["post"][0].format(where=c["where"].get(where, ""))}<q>{c["post"][1]}</q>{c["post"][2]}</div><div class="s-msg s-me">{c["post"][3]}</div>',
+            "booking": f'<div class="s-msg"><span class="s-tag">{c["booking"][0]}</span>{c["booking"][1]}<span class="s-btns"><b>{c["booking"][2]}</b><b>{c["booking"][3]}</b></span></div><div class="s-msg s-me">{c["booking"][2]}</div>'}
     return (f'<div class="s-chat"><div class="s-who"><img src="/assets/home/rosalia.jpg" alt="" width="52" height="52"><p><strong>Rosalia</strong><span>{t["ai"]}</span></p></div>'
             + "".join(bits[p] for p in parts) + f'<p class="s-small">{t["example"]}</p></div>')
-def get(lang, page):
+def band(lang):
+    t = T[lang]; return f'<div class="s-end"><p>{t["end"]}</p><a href="/{PAGES["why"][lang == "es"]}">{t["more"]}</a></div>'
+def get(lang, page, end=True):
     t = T[lang]
-    return (f'<section><div class="s-in"><h2>{t["get"]}</h2><div class="s-three">' + "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in t[page]["get"])
-            + f'</div><div class="s-end"><p>{t["end"]}</p><a href="/{PAGES["why"][lang == "es"]}">{t["more"]}</a></div></div></section>')
+    item = lambda i: f'<div><span class="s-ic" aria-hidden="true">{i[0]}</span><h3>{i[1]}</h3><p>{i[2]}</p></div>' if len(i) == 3 else f"<div><h3>{i[0]}</h3><p>{i[1]}</p></div>"
+    return (f'<section><div class="s-in"><h2>{t["get"]}</h2><div class="s-three{" s-six" if len(t[page]["get"]) > 3 else ""}">' + "".join(item(i) for i in t[page]["get"])
+            + "</div>" + (band(lang) if end else "") + "</div></section>")
 def faq(lang, *keys):
     return (f'<section><div class="s-in"><h2>{T[lang]["faq"]}</h2><div class="s-faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in (T[lang]["q"][k] for k in keys)) + "</div></div></section>")
 def faq_ld(lang, *keys):
@@ -260,8 +272,9 @@ GUIDES = {l: f'<nav class="s-in s-guides" aria-label="{n}"><h2>{n}</h2>' + "".jo
 def build_main():
     for lang in ("en", "es"):
         t = T[lang]; h = t["home"]; q = ("install", "tone", "after", "who")
-        main_page("home", lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{h["h1"]}</h1><p class="s-sub">{h["sub"]}</p></div>{choices(lang, "home_cta")}</div>'
-            f'<section><div class="s-in s-two"><div class="s-lead"><h2>{h["h2"]}</h2><p class="s-sub">{h["p"]}</p></div>{chat(lang, "review", "post")}</div></section>{get(lang, "home")}{faq(lang, *q)}', *q)
+        main_page("home", lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{h["h1"]}</h1><p class="s-sub">{h["sub"]}</p><ul class="s-pills">{"".join(f"<li>{x}</li>" for x in h["ticks"])}</ul></div>{choices(lang, "home_cta")}</div>'
+            f'<div class="s-in s-band">{band(lang)}</div>'
+            f'<section class="s-demo"><div class="s-in s-two"><div class="s-lead"><h2>{h["h2"]}</h2><p class="s-sub">{h["p"]}</p></div>{chat(lang, "review", "post", "booking")}</div></section>{get(lang, "home", end=False)}{faq(lang, *q)}', *q)
         for key, parts, qs in (("google", ("review", "low"), ("low", "limit", "after", "noprofile", "who")), ("instagram", ("comment", "post"), ("igtype", "neg", "own", "after", "who"))):
             p = t[key]
             main_page(key, lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p>{button(lang, key, key + "_page", "hero")}</div>{chat(lang, *parts, where="instagram")}</div>{get(lang, key)}{faq(lang, *qs)}{GUIDES[lang] if key == "google" else ""}', *qs)
