@@ -209,7 +209,7 @@ def choices(lang, campaign, only=("both", "google", "instagram")):
     rows = "".join(f'<a class="s-choice" href="{link(lang, p, campaign, "choice-" + p)}" data-utm-own data-cta="choice-{p}"><strong>{MARK[p]}{t["choice"][p][0]}</strong>'
                    f'<span>{t["choice"][p][1]}</span><em>{t["free"].format(p=price(p, lang))}</em></a>' for p in only)
     return (f'<div class="s-choices" id="plans"><p class="s-ask">{t["ask"]}</p>{rows}'
-            f'<a class="s-link" href="{APP}/start?help=1&amp;lang={lang}" data-cta="choice-unsure">{t["unsure"]}</a></div>')  # opens the Rosalia chat; UTMs drop help=1 until the app keeps it
+            f'<a class="s-link" href="{link(lang, "unsure", campaign, "choice-unsure")}" data-utm-own data-cta="choice-unsure">{t["unsure"]}</a></div>')
 def button(lang, plan, campaign, content, cta="hero", **kw):
     t = T[lang]
     return (f'<a class="s-btn" href="{link(lang, plan, campaign, content, **kw)}" data-utm-own data-cta="{cta}">{t["start"]}</a>'
