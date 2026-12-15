@@ -13,6 +13,8 @@ h1,h2{margin:0;font-weight:700;letter-spacing:-.6px;line-height:1.12;text-wrap:b
 .s-head .s-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .s-mark{font-size:18px;font-weight:800;letter-spacing:.5px;text-decoration:none}.s-mark b{font-weight:800;background:var(--lime);color:var(--ink);border-radius:4px;padding:0 3px;margin-left:1px}
 .s-signin{font-size:16px;font-weight:600;padding:12px 0}
+.s-right{display:flex;align-items:center;gap:18px}.s-langs{display:flex;gap:2px;font-size:14px;font-weight:700;letter-spacing:.3px}.s-langs a,.s-langs b{padding:6px 7px;border-radius:6px;text-decoration:none;line-height:1}.s-langs a{color:var(--muted)}.s-langs a:hover{color:inherit;background:var(--line)}.s-langs b{background:var(--lime);color:var(--ink)}
+@media(max-width:380px){.s-right{gap:10px}.s-langs a,.s-langs b{padding:6px 5px}}
 .s-sub{color:var(--muted);font-size:18px;line-height:1.45}.s-small{font-size:14px;color:var(--muted);text-align:center}
 .s-top{display:grid;gap:28px;padding-block:28px 56px}.s-lead{display:grid;gap:14px;align-content:center}
 .s-ask{font-size:17px;font-weight:700;margin-bottom:2px}.s-choices{display:grid;gap:10px}

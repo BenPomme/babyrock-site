@@ -120,7 +120,7 @@ T = {
     "change": ("¿Puedo cambiar de plan después?", "Sí, desde tu panel, cuando quieras."),
     "twice": ("¿Necesito una tarjeta?", "Sí, para empezar los 30 días. Hoy pagas 0 €. Una prueba gratis por cuenta.")},
   "home": {"title": "Tu perfil de Google e Instagram, gestionados | BabyRock", "desc": "Respondemos tus reseñas de Google y tus comentarios de Instagram y convertimos tus fotos en publicaciones. Tú decides por WhatsApp. 30 días gratis.",
-    "h1": "Tu Google y tu Instagram, gestionados por ti", "sub": "Respondemos tus reseñas y comentarios y convertimos tus fotos en publicaciones. Tú decides por WhatsApp.",
+    "h1": "Tu Google y tu Instagram, gestionados para ti", "sub": "Respondemos tus reseñas y comentarios y convertimos tus fotos en publicaciones. Tú decides por WhatsApp.",
     "h2": "Nosotros trabajamos. Tú dices que sí.", "p": "Respondemos las buenas reseñas por ti. Lo delicado, y cada publicación, espera tu OK.",
     "ticks": ["30 días gratis", "Cancela cuando quieras", "Nada que instalar"],
     "get": [("⭐", "Reseñas y comentarios respondidos", "Con tu tono, en Google e Instagram, incluidas las reseñas de Google de los últimos 2 meses."), ("📸", "Publicaciones y Stories con tus fotos", "Envía una foto por WhatsApp. Escribimos el texto y tú tocas Publicar."),
@@ -198,9 +198,14 @@ def price(plan, lang):
     return f'<span class="pr" data-eur="{eur}" data-gbp="{gbp}">{eur}</span>'
 def link(lang, choice, campaign, content, source="babyrock.ai", medium="organic"):
     return f'{APP}/mini/signup?choice={choice}&amp;lang={lang}&amp;utm_source={source}&amp;utm_medium={medium}&amp;utm_campaign={campaign}&amp;utm_content={content}'
-def header(lang):
+def langs(lang, alt=None):  # visible EN · ES · FR switch: same page in the other language when known, else that language's home
+    alt = alt or {}
+    a = lambda l: (f'<a href="{alt.get(l) or "/" + P("home", l)}" hreflang="{l}" lang="{l}" title="{NAME[l]}">{l.upper()}</a>' if l != lang
+                   else f'<b aria-current="true" title="{NAME[l]}">{l.upper()}</b>')
+    return f'<nav class="s-langs" aria-label="Language">{"".join(a(l) for l in LANGS)}</nav>'
+def header(lang, alt=None):
     return (f'<header class="s-head"><div class="s-in"><a class="s-mark" href="/{P("home", lang)}" aria-label="BabyRock">BABY<b>ROCK</b></a>'
-            f'<a class="s-signin" href="{APP}/signin?lang={lang}">{T[lang]["signin"]}</a></div></header>')
+            f'<div class="s-right">{langs(lang, alt)}<a class="s-signin" href="{APP}/signin?lang={lang}">{T[lang]["signin"]}</a></div></div></header>')
 def footer(lang, alt):  # alt: {other lang: url}, or one url for the other of en/es (old text pages)
     if isinstance(alt, str): alt = {("en" if lang == "es" else "es"): alt}
     k = lambda n: "/" + P(n, lang); pre = "" if lang == "en" else "/" + lang
@@ -253,7 +258,7 @@ def prices_fix(s):
 def head_common(s):
     s = re.sub(r'<meta name="theme-color"[^>]*>\n?', "", s)
     return s.replace("</title>", '</title>\n<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#171c20" media="(prefers-color-scheme: dark)">', 1)
-def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261214">\n</head>')
+def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261215">\n</head>')
 
 SITE = "https://www.babyrock.ai/"
 def alternates(s, key, lang):
@@ -280,7 +285,7 @@ def main_page(key, lang, body, *faq_keys):
     s = re.sub(r"<style>[\s\S]*?</style>\n?", "", s)
     a, b = s.index('<header class="bar"'), s.index("</footer>") + 9
     tail = re.sub(r"<script>\(function\(\)\{\nvar h=document\.documentElement[\s\S]*?</script>", "", s[b:], count=1)
-    s = s[:a] + header(lang) + f'<main class="s-main">{body}</main>' + footer(lang, alt) + PRICE_JS + tail
+    s = s[:a] + header(lang, alt) + f'<main class="s-main">{body}</main>' + footer(lang, alt) + PRICE_JS + tail
     write(path + "index.html", prices_fix(add_css(head_common(s))))
 
 GUIDES = {l: f'<nav class="s-in s-guides" aria-label="{n}"><h2>{n}</h2>' + "".join(f'<a href="{h}">{x}</a>' for h, x in links) + "</nav>" for l, n, links in (
@@ -319,7 +324,7 @@ def build_help():  # step-by-step pages the app and WhatsApp link to: same conte
         for a, b in (("BabyRock · Rosalia is an AI assistant", "BabyRock · Rosalia is your AI assistant on WhatsApp"), ("BabyRock · Rosalia es una asistente con IA", "BabyRock · Rosalia es tu asistente de IA en WhatsApp")): s = s.replace(a, b)
         assert 's-head' in s; write(path + "index.html", add_css(s))
     f = footer("en", "/es/").replace('<button type="button" data-br-ga-consent-open>' + T["en"]["cookies"] + "</button>", "")
-    write("404.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Page not found | BabyRock</title>\n<meta name="robots" content="noindex,follow">\n<link rel="stylesheet" href="/css/simple.css?v=20261214">\n</head>\n<body class="s">'
+    write("404.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Page not found | BabyRock</title>\n<meta name="robots" content="noindex,follow">\n<link rel="stylesheet" href="/css/simple.css?v=20261215">\n</head>\n<body class="s">'
         + header("en") + '<main class="s-main"><div class="s-in s-intro"><h1>This page doesn’t exist</h1><p class="s-sub"><a href="/">Go to the homepage</a> · <a href="/es/" lang="es">Ir a la página de inicio</a></p></div></main>' + f + "</body>\n</html>\n")
 
 def build_sitemap():
