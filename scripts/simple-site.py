@@ -189,6 +189,7 @@ WHY = {
   "note": "Son estudios independientes sobre otros negocios, no resultados de BabyRock. Los tuyos dependerán de tu negocio."},
 }
 import fr_copy  # French (added 14 Dec 2026): same keys, written natively
+from ai_copy import AI as AI_PAGE, FOOT as AI_FOOT  # "Set up with your AI" page (16 Dec 2026), linked from every footer
 T["fr"], WHY["fr"] = fr_copy.fr(G, I, BL, GB)
 for _l in T:
     T[_l]["why"] = WHY[_l]; _g = WHY[_l]["groups"]; _g.insert(0, _g.pop(1))  # sales first
@@ -212,6 +213,7 @@ def footer(lang, alt):  # alt: {other lang: url}, or one url for the other of en
     legal = [f"{pre}/cookies/", f"{pre}/legal-notice/"]
     hrefs = [k("google"), k("instagram"), k("pricing"), k("how"), k("why"), k("about"), "/investors/demos/", f"{APP}/legal/terms?lang={lang}", f"{APP}/legal/privacy?lang={lang}", *legal]
     links = "".join(f'<a href="{h}">{n}</a>' for h, n in zip(hrefs, T[lang]["footer"]))
+    links += f'<a href="/{AI_PAGE[lang]["path"]}">{AI_FOOT[lang]}</a>'
     others = "".join(f'<a href="{u}" hreflang="{o}" lang="{o}">{NAME[o]}</a>' for o, u in alt.items())
     return (f'<footer class="s-foot"><div class="s-in"><nav>{links}{others}'
             f'<button type="button" data-br-ga-consent-open>{T[lang]["cookies"]}</button></nav><p>{T[lang]["legal"]}</p></div></footer>')
@@ -258,7 +260,7 @@ def prices_fix(s):
 def head_common(s):
     s = re.sub(r'<meta name="theme-color"[^>]*>\n?', "", s)
     return s.replace("</title>", '</title>\n<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#171c20" media="(prefers-color-scheme: dark)">', 1)
-def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261215">\n</head>')
+def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261216">\n</head>')
 
 SITE = "https://www.babyrock.ai/"
 def alternates(s, key, lang):
@@ -324,7 +326,7 @@ def build_help():  # step-by-step pages the app and WhatsApp link to: same conte
         for a, b in (("BabyRock · Rosalia is an AI assistant", "BabyRock · Rosalia is your AI assistant on WhatsApp"), ("BabyRock · Rosalia es una asistente con IA", "BabyRock · Rosalia es tu asistente de IA en WhatsApp")): s = s.replace(a, b)
         assert 's-head' in s; write(path + "index.html", add_css(s))
     f = footer("en", "/es/").replace('<button type="button" data-br-ga-consent-open>' + T["en"]["cookies"] + "</button>", "")
-    write("404.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Page not found | BabyRock</title>\n<meta name="robots" content="noindex,follow">\n<link rel="stylesheet" href="/css/simple.css?v=20261215">\n</head>\n<body class="s">'
+    write("404.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Page not found | BabyRock</title>\n<meta name="robots" content="noindex,follow">\n<link rel="stylesheet" href="/css/simple.css?v=20261216">\n</head>\n<body class="s">'
         + header("en") + '<main class="s-main"><div class="s-in s-intro"><h1>This page doesn’t exist</h1><p class="s-sub"><a href="/">Go to the homepage</a> · <a href="/es/" lang="es">Ir a la página de inicio</a></p></div></main>' + f + "</body>\n</html>\n")
 
 def build_sitemap():

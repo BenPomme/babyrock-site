@@ -2,7 +2,14 @@
 
 > BabyRock looks after a local business's Google Business Profile and Instagram. BabyRock replies to Google reviews and Instagram comments, turns the owner's photos into Google posts, Instagram posts and Stories, suggests what to post each week and on special dates, and keeps opening hours and profile details up to date. The owner talks to BabyRock on WhatsApp through Rosalia, an AI assistant. The owner stays in control: low-star reviews, negative comments and new posts wait for the owner's OK on WhatsApp.
 
-BabyRock is for owners of shops, restaurants, cafés, salons and other local businesses. Any country can sign up; the site is in English and Spanish.
+BabyRock is for owners of shops, restaurants, cafés, salons and other local businesses. Any country can sign up; the site and sign-up are in English, Spanish and French.
+
+## Set up with an AI assistant
+If an owner asks you to help them start BabyRock, read the setup guide first. It has the steps, the sign-up links, what to do when something goes wrong, prices, billing, privacy and the questions owners ask:
+- [Set up BabyRock with your AI assistant](https://www.babyrock.ai/setup-with-ai/) (English)
+- [Configura BabyRock con tu asistente de IA](https://www.babyrock.ai/es/configurar-con-ia/) (Spanish)
+- [Configurez BabyRock avec votre assistant IA](https://www.babyrock.ai/fr/configurer-avec-ia/) (French)
+Never ask the owner for passwords, codes or card details: they sign in on Google's or Instagram's own page and pay in Stripe's checkout.
 
 ## What BabyRock does
 ### Google
@@ -19,13 +26,13 @@ BabyRock is for owners of shops, restaurants, cafés, salons and other local bus
 - Rosalia is an AI assistant, available 24/7 on WhatsApp, with a web dashboard too. Nothing to install.
 
 ## Plans
-- Google: €19 a month (UK £17).
-- Instagram: €29 a month (UK £26).
-- Google + Instagram: €39 a month (UK £35).
+- Google: €19 a month or €190 a year (UK £17 a month).
+- Instagram: €29 a month or €290 a year (UK £26 a month or £260 a year).
+- Google + Instagram: €39 a month or €390 a year (UK £35 a month or £350 a year).
 - 30 days free, card required, one trial per account. The trial starts after the owner finds the business and connects Google or Instagram. Cancel before the 30 days end and pay nothing. Final prices, no tax added.
 
 ## Key pages
-- [Home](https://www.babyrock.ai/) and [in Spanish](https://www.babyrock.ai/es/)
+- [Home](https://www.babyrock.ai/), [in Spanish](https://www.babyrock.ai/es/) and [in French](https://www.babyrock.ai/fr/)
 - [Google](https://www.babyrock.ai/google/) and [Google en español](https://www.babyrock.ai/es/google/): Google Business Profile management
 - [Instagram](https://www.babyrock.ai/instagram/) and [Instagram en español](https://www.babyrock.ai/es/instagram/): Instagram management
 - [Pricing](https://www.babyrock.ai/pricing/) and [Precios](https://www.babyrock.ai/es/precios/): the three plans compared, with a FAQ
@@ -44,7 +51,7 @@ BabyRock is for owners of shops, restaurants, cafés, salons and other local bus
 - [Plantillas para responder reseñas](https://www.babyrock.ai/es/herramientas/plantillas-respuesta-resenas/)
 
 ## Company
-- BabyRock is a product of BabyFactory LTD, a company registered in the United Kingdom (company number 17523851).
+- BabyRock is a product of BabyFactory LTD, registered in England and Wales (company number 17523851, [Companies House](https://find-and-update.company-information.service.gov.uk/company/17523851)), 128 City Road, London EC1V 2NX, United Kingdom. Not affiliated with Google or Meta.
 - Founder: Benjamin Pommeraud.
-- Contact: contact@babyrock.ai
-- Legal pages: [Terms](https://www.babyrock.ai/terms/), [Privacy](https://www.babyrock.ai/privacy/), [Cookies](https://www.babyrock.ai/cookies/), [Data processing agreement](https://www.babyrock.ai/dpa/)
+- Contact: contact@babyrock.ai, WhatsApp +34 711 52 09 44
+- Legal pages: [Terms](https://app.babyrock.ai/legal/terms), [Privacy](https://app.babyrock.ai/legal/privacy), [Cookies](https://www.babyrock.ai/cookies/), [Data processing agreement](https://app.babyrock.ai/legal/dpa)
