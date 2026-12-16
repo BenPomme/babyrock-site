@@ -77,7 +77,7 @@ def build(lang):
     s = re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>\n?', "", s)
     s = S.once(s, "</head>", f'<script type="application/ld+json">{ld(lang)}</script>\n</head>')
     s, n1 = re.subn(r'<header class="s-head">[\s\S]*?</header>', lambda m: S.header(lang, alt), s, count=1)
-    s, n2 = re.subn(r'<main class="s-main">[\s\S]*?</main>', lambda m: f'<main class="s-main s-aipage">{body(lang)}</main>', s, count=1)
+    s, n2 = re.subn(r'<main class="s-main">[\s\S]*?</main>', lambda m: f'<main class="s-main s-aipage"><!--email_off-->{body(lang)}<!--/email_off--></main>', s, count=1)
     s, n3 = re.subn(r'<footer class="s-foot">[\s\S]*?</footer>', lambda m: S.footer(lang, alt) + COPY_JS, s, count=1)
     assert n1 == n2 == n3 == 1, (lang, n1, n2, n3)
     S.write(a["path"] + "index.html", s)

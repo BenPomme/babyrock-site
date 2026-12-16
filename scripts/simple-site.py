@@ -10,7 +10,11 @@ esc = lambda s: html.escape(s, quote=False)
 
 def old(path):
     return subprocess.run(["git", "show", f"{BASE}:docs/{path}"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+FR_CONSENT = (("We use Google Analytics and a Meta pixel to understand which pages people visit and to measure our ads. You can accept or refuse.", "Nous utilisons Google Analytics et un pixel Meta pour savoir quelles pages sont consultées et mesurer nos publicités. Vous pouvez accepter ou refuser."),
+              ('aria-label="Accept">Accept<', 'aria-label="Accepter">Accepter<'), ('aria-label="Refuse">Refuse<', 'aria-label="Refuser">Refuser<'))
 def write(path, text):
+    if path.startswith("fr/"):  # the cookie banner comes from the English skeleton: say it in French
+        for a, b in FR_CONSENT: text = text.replace(a, b)
     p = DOCS / path; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text, encoding="utf-8")
 def once(s, a, b):
     assert s.count(a) == 1, (s.count(a), a[:90]); return s.replace(a, b)
