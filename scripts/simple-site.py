@@ -226,7 +226,14 @@ def choices(lang, campaign, only=("both", "google", "instagram")):
     rows = "".join(f'<a class="s-choice" href="{link(lang, p, campaign, "choice-" + p)}" data-utm-own data-cta="choice-{p}"><strong>{MARK[p]}{t["choice"][p][0]}</strong>'
                    f'<span>{t["choice"][p][1]}</span><em>{t["free"].format(p=price(p, lang))}</em></a>' for p in only)
     return (f'<div class="s-choices" id="plans"><p class="s-ask">{t["ask"]}</p>{rows}'
-            f'<a class="s-link" href="{link(lang, "unsure", campaign, "choice-unsure")}" data-utm-own data-cta="choice-unsure">{t["unsure"]}</a></div>')
+            + help_line(lang, campaign) + '</div>')
+HELP2 = {"en": ("Need help?", "Chat with us", "Ask your AI assistant"), "es": ("¿Necesitas ayuda?", "Habla con nosotros", "Pregunta a tu asistente de IA"),
+         "fr": ("Besoin d’aide ?", "Écrivez-nous", "Demandez à votre assistant IA")}
+def help_line(lang, campaign):  # two ways out when unsure: our help chat, or the owner's own AI (ChatGPT, Claude...) reading /setup-with-ai/
+    q, us, ai = HELP2[lang]
+    chat = f'<a href="{link(lang, "unsure", campaign, "choice-unsure")}" data-utm-own data-cta="choice-unsure">{us}</a>'
+    mine = "" if campaign == "ai_setup" else f'<a href="/{AI_PAGE[lang]["path"]}" data-cta="help-ai">{ai}</a>'
+    return f'<p class="s-help"><span>{q}</span>{chat}{mine}</p>'
 def button(lang, plan, campaign, content, cta="hero", **kw):
     t = T[lang]
     return (f'<a class="s-btn" href="{link(lang, plan, campaign, content, **kw)}" data-utm-own data-cta="{cta}">{t["start"]}</a>'
@@ -264,7 +271,7 @@ def prices_fix(s):
 def head_common(s):
     s = re.sub(r'<meta name="theme-color"[^>]*>\n?', "", s)
     return s.replace("</title>", '</title>\n<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#171c20" media="(prefers-color-scheme: dark)">', 1)
-def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261216">\n</head>')
+def add_css(s): return once(s, "</head>", '<link rel="stylesheet" href="/css/simple.css?v=20261216b">\n</head>')
 
 SITE = "https://www.babyrock.ai/"
 def alternates(s, key, lang):
@@ -305,7 +312,7 @@ def build_main():
             f'<section class="s-demo"><div class="s-in s-two"><div class="s-lead"><h2>{h["h2"]}</h2><p class="s-sub">{h["p"]}</p></div>{chat(lang, "review", "post", "booking")}</div></section>{get(lang, "home", end=False)}{faq(lang, *q)}', *q)
         for key, parts, qs in (("google", ("review", "low"), ("low", "limit", "after", "noprofile", "who")), ("instagram", ("comment", "post"), ("igtype", "neg", "own", "after", "who"))):
             p = t[key]
-            main_page(key, lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p>{button(lang, key, key + "_page", "hero")}</div>{chat(lang, *parts, where="instagram")}</div>{get(lang, key)}{faq(lang, *qs)}{GUIDES.get(lang, "") if key == "google" else ""}', *qs)
+            main_page(key, lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p>{button(lang, key, key + "_page", "hero")}{help_line(lang, key + "_page")}</div>{chat(lang, *parts, where="instagram")}</div>{get(lang, key)}{faq(lang, *qs)}{GUIDES.get(lang, "") if key == "google" else ""}', *qs)
         p = t["pricing"]; qs = ("twice", "contract", "tax", "change", "after")
         main_page("pricing", lang, f'<div class="s-in s-top"><div class="s-lead"><h1>{p["h1"]}</h1><p class="s-sub">{p["sub"]}</p></div>{choices(lang, "pricing_page")}</div>'
             f'<section><div class="s-in"><h2>{p["h2"]}</h2><div class="s-three">' + "".join(f'<div><h3 class="s-name">{m}{n}</h3>{ticks(i)}</div>' for n, m, i in p["inc"]) + f"</div></div></section>{faq(lang, *qs)}", *qs)
@@ -330,7 +337,7 @@ def build_help():  # step-by-step pages the app and WhatsApp link to: same conte
         for a, b in (("BabyRock · Rosalia is an AI assistant", "BabyRock · Rosalia is your AI assistant on WhatsApp"), ("BabyRock · Rosalia es una asistente con IA", "BabyRock · Rosalia es tu asistente de IA en WhatsApp")): s = s.replace(a, b)
         assert 's-head' in s; write(path + "index.html", add_css(s))
     f = footer("en", "/es/").replace('<button type="button" data-br-ga-consent-open>' + T["en"]["cookies"] + "</button>", "")
-    write("404.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Page not found | BabyRock</title>\n<meta name="robots" content="noindex,follow">\n<link rel="stylesheet" href="/css/simple.css?v=20261216">\n</head>\n<body class="s">'
+    write("404.html", '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Page not found | BabyRock</title>\n<meta name="robots" content="noindex,follow">\n<link rel="stylesheet" href="/css/simple.css?v=20261216b">\n</head>\n<body class="s">'
         + header("en") + '<main class="s-main"><div class="s-in s-intro"><h1>This page doesn’t exist</h1><p class="s-sub"><a href="/">Go to the homepage</a> · <a href="/es/" lang="es">Ir a la página de inicio</a></p></div></main>' + f + "</body>\n</html>\n")
 
 def build_sitemap():

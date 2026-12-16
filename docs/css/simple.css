@@ -83,3 +83,6 @@ body.guide{--accent:var(--btn);--accent-ink:var(--btn-text)}.gd{padding-inline:8
 .s-table thead th{font-size:14px;color:var(--muted);font-weight:600}
 .s-legal{margin-top:18px;font-size:15px}
 @media(min-width:768px){.s-cols{grid-template-columns:1fr 1fr}}
+/* two ways to get help under the plan choices */
+.s-help{justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px;text-align:center;font-size:15px;margin:6px 0 0;color:var(--muted)}
+.s-help a{font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;display:inline-block}
