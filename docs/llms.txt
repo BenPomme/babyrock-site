@@ -20,7 +20,7 @@ Never ask the owner for passwords, codes or card details: they sign in on Google
 - Stats: views, calls and direction requests, in the dashboard and on WhatsApp.
 ### Instagram
 - Answers comments on the owner's posts automatically, in the brand's tone; negative or sensitive comments go to the owner instead.
-- Up to 30 Instagram posts and 60 Stories a month from the owner's photos and videos, captions written by BabyRock, published after a one-tap OK. Videos sent on WhatsApp become Reels (up to 60 seconds; BabyRock offers to trim longer clips) or Stories (at least 3 seconds), shown first as a private preview.
+- Up to 30 Instagram posts and 60 Stories a month from the owner's photos and videos, captions written by BabyRock, published after a one-tap OK. Videos sent on WhatsApp become Reels (up to 60 seconds; BabyRock offers to trim longer clips) or Stories (3 to 60 seconds; too-short clips get a request for a longer one), shown first as a private preview. Nothing is posted if the owner declines a trim.
 - Post ideas for the week and special dates; stats on reach, followers and best posts.
 ### Both
 - Rosalia is an AI assistant, available 24/7 on WhatsApp, with a web dashboard too. Nothing to install.
