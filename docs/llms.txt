@@ -1,6 +1,6 @@
 # BabyRock
 
-> BabyRock looks after a local business's Google Business Profile and Instagram. BabyRock replies to Google reviews and Instagram comments, turns the owner's photos into Google posts, Instagram posts and Stories, suggests what to post each week and on special dates, and keeps opening hours and profile details up to date. The owner talks to BabyRock on WhatsApp through Rosalia, an AI assistant. The owner stays in control: low-star reviews, negative comments and new posts wait for the owner's OK on WhatsApp.
+> BabyRock looks after a local business's Google Business Profile and Instagram. BabyRock replies to Google reviews and Instagram comments, turns the owner's photos into Google posts, and their photos and videos into Instagram posts, Reels and Stories, suggests what to post each week and on special dates, and keeps opening hours and profile details up to date. The owner talks to BabyRock on WhatsApp through Rosalia, an AI assistant. The owner stays in control: low-star reviews, negative comments and new posts wait for the owner's OK on WhatsApp.
 
 BabyRock is for owners of shops, restaurants, cafés, salons and other local businesses. Any country can sign up; the site and sign-up are in English, Spanish and French.
 
@@ -20,7 +20,7 @@ Never ask the owner for passwords, codes or card details: they sign in on Google
 - Stats: views, calls and direction requests, in the dashboard and on WhatsApp.
 ### Instagram
 - Answers comments on the owner's posts automatically, in the brand's tone; negative or sensitive comments go to the owner instead.
-- Up to 30 Instagram posts and 60 Stories a month from the owner's photos, captions written by BabyRock, published after a one-tap OK.
+- Up to 30 Instagram posts and 60 Stories a month from the owner's photos and videos, captions written by BabyRock, published after a one-tap OK. Videos sent on WhatsApp become Reels (up to 60 seconds; BabyRock offers to trim longer clips) or Stories (at least 3 seconds), shown first as a private preview.
 - Post ideas for the week and special dates; stats on reach, followers and best posts.
 ### Both
 - Rosalia is an AI assistant, available 24/7 on WhatsApp, with a web dashboard too. Nothing to install.
